@@ -1,0 +1,276 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bdj2qhfhsy0h4"]
+
+[ext_resource type="Texture2D" uid="uid://dmoxkmwjibrdc" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_026.png" id="tex_0"]
+[ext_resource type="Texture2D" uid="uid://bm5n8kw0oevwn" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_027.png" id="tex_1"]
+[ext_resource type="Texture2D" uid="uid://cjwq1bmbwpr3k" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_028.png" id="tex_2"]
+[ext_resource type="Texture2D" uid="uid://bwcojf0f5owpg" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_029.png" id="tex_3"]
+[ext_resource type="Texture2D" uid="uid://csvi8gddv0csb" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_030.png" id="tex_4"]
+[ext_resource type="Texture2D" uid="uid://c4ki7i5rd2adq" path="res://Assets/Characters/Enemies/Bug_Drone/Attack/BugDrone_031.png" id="tex_5"]
+[ext_resource type="Texture2D" uid="uid://dqwb0i17h3f1y" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_040.png" id="tex_6"]
+[ext_resource type="Texture2D" uid="uid://ttb8g1guoeb4" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_041.png" id="tex_7"]
+[ext_resource type="Texture2D" uid="uid://7g6767em57s2" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_042.png" id="tex_8"]
+[ext_resource type="Texture2D" uid="uid://dsu2clanf0tm7" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_043.png" id="tex_9"]
+[ext_resource type="Texture2D" uid="uid://cko3ubs58hcxd" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_044.png" id="tex_10"]
+[ext_resource type="Texture2D" uid="uid://cmjxr1v0rnqgs" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_045.png" id="tex_11"]
+[ext_resource type="Texture2D" uid="uid://dmdiof4qo1s3x" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_046.png" id="tex_12"]
+[ext_resource type="Texture2D" uid="uid://jh2jk4om8j7y" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_047.png" id="tex_13"]
+[ext_resource type="Texture2D" uid="uid://cpeyhimj7usmy" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_048.png" id="tex_14"]
+[ext_resource type="Texture2D" uid="uid://c8lwcwgupa4gp" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_049.png" id="tex_15"]
+[ext_resource type="Texture2D" uid="uid://clqi1jj62i3hq" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_050.png" id="tex_16"]
+[ext_resource type="Texture2D" uid="uid://c5t4pa0e5rbrq" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_051.png" id="tex_17"]
+[ext_resource type="Texture2D" uid="uid://cpb0pxwidbat6" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_052.png" id="tex_18"]
+[ext_resource type="Texture2D" uid="uid://c0hule76cpcsi" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_053.png" id="tex_19"]
+[ext_resource type="Texture2D" uid="uid://dmkrld7y2t7qs" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_054.png" id="tex_20"]
+[ext_resource type="Texture2D" uid="uid://gib23b6pm040" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_055.png" id="tex_21"]
+[ext_resource type="Texture2D" uid="uid://dslp2w1ek2mh3" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_056.png" id="tex_22"]
+[ext_resource type="Texture2D" uid="uid://cm8wcpxps1r0a" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_057.png" id="tex_23"]
+[ext_resource type="Texture2D" uid="uid://d1ccynnqswk5e" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_058.png" id="tex_24"]
+[ext_resource type="Texture2D" uid="uid://phkjpki7wv6p" path="res://Assets/Characters/Enemies/Bug_Drone/Death/BugDrone_059.png" id="tex_25"]
+[ext_resource type="Texture2D" uid="uid://ehm3w0epcusq" path="res://Assets/Characters/Enemies/Bug_Drone/Hurt/BugDrone_034.png" id="tex_26"]
+[ext_resource type="Texture2D" uid="uid://cbj7n3oai0nhc" path="res://Assets/Characters/Enemies/Bug_Drone/Hurt/BugDrone_035.png" id="tex_27"]
+[ext_resource type="Texture2D" uid="uid://dfxegnxjn0jku" path="res://Assets/Characters/Enemies/Bug_Drone/Hurt/BugDrone_036.png" id="tex_28"]
+[ext_resource type="Texture2D" uid="uid://ci2lemy6l2itu" path="res://Assets/Characters/Enemies/Bug_Drone/Hurt/BugDrone_037.png" id="tex_29"]
+[ext_resource type="Texture2D" uid="uid://db4s7ix7opocy" path="res://Assets/Characters/Enemies/Bug_Drone/Hurt/BugDrone_038.png" id="tex_30"]
+[ext_resource type="Texture2D" uid="uid://gu2ehjnan63k" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_002.png" id="tex_31"]
+[ext_resource type="Texture2D" uid="uid://b5jeewatbgf4s" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_003.png" id="tex_32"]
+[ext_resource type="Texture2D" uid="uid://2r2783xsh2ow" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_004.png" id="tex_33"]
+[ext_resource type="Texture2D" uid="uid://brfjx8b58b72p" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_005.png" id="tex_34"]
+[ext_resource type="Texture2D" uid="uid://bwanqtpr07a0k" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_006.png" id="tex_35"]
+[ext_resource type="Texture2D" uid="uid://ddnvyey2hblq5" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_007.png" id="tex_36"]
+[ext_resource type="Texture2D" uid="uid://dg0rrxsd231qu" path="res://Assets/Characters/Enemies/Bug_Drone/Idle/BugDrone_008.png" id="tex_37"]
+[ext_resource type="Texture2D" uid="uid://diioctffjjgxn" path="res://Assets/Characters/Enemies/Bug_Drone/Jump/BugDrone_020.png" id="tex_38"]
+[ext_resource type="Texture2D" uid="uid://cpjay5e8vchg0" path="res://Assets/Characters/Enemies/Bug_Drone/Jump/BugDrone_021.png" id="tex_39"]
+[ext_resource type="Texture2D" uid="uid://dlq72ip282due" path="res://Assets/Characters/Enemies/Bug_Drone/Jump/BugDrone_022.png" id="tex_40"]
+[ext_resource type="Texture2D" uid="uid://b2fhq5qb0danf" path="res://Assets/Characters/Enemies/Bug_Drone/Jump/BugDrone_023.png" id="tex_41"]
+[ext_resource type="Texture2D" uid="uid://cbv63kn44sht4" path="res://Assets/Characters/Enemies/Bug_Drone/Jump/BugDrone_024.png" id="tex_42"]
+[ext_resource type="Texture2D" uid="uid://ctooslsk57ca7" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_061.png" id="tex_43"]
+[ext_resource type="Texture2D" uid="uid://1ssk11t2wwip" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_062.png" id="tex_44"]
+[ext_resource type="Texture2D" uid="uid://boqievlyyumtv" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_063.png" id="tex_45"]
+[ext_resource type="Texture2D" uid="uid://du5daegnaj5lb" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_064.png" id="tex_46"]
+[ext_resource type="Texture2D" uid="uid://d3fj04fh5sl82" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_065.png" id="tex_47"]
+[ext_resource type="Texture2D" uid="uid://bdvmsqgg1f0ay" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_066.png" id="tex_48"]
+[ext_resource type="Texture2D" uid="uid://deduyhbo1yv8m" path="res://Assets/Characters/Enemies/Bug_Drone/Overclock/BugDrone_067.png" id="tex_49"]
+[ext_resource type="Texture2D" uid="uid://66vloutlsshu" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_010.png" id="tex_50"]
+[ext_resource type="Texture2D" uid="uid://c1iw4k5y48bet" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_011.png" id="tex_51"]
+[ext_resource type="Texture2D" uid="uid://bv3sso24bsaii" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_012.png" id="tex_52"]
+[ext_resource type="Texture2D" uid="uid://0is84lfj8a1q" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_013.png" id="tex_53"]
+[ext_resource type="Texture2D" uid="uid://bfreoqwscc1wh" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_014.png" id="tex_54"]
+[ext_resource type="Texture2D" uid="uid://bqkvtj6q0sycu" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_015.png" id="tex_55"]
+[ext_resource type="Texture2D" uid="uid://h6wh11li0vxi" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_016.png" id="tex_56"]
+[ext_resource type="Texture2D" uid="uid://bvagfu2xf1x6j" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_017.png" id="tex_57"]
+[ext_resource type="Texture2D" uid="uid://dnmkgql6b416m" path="res://Assets/Characters/Enemies/Bug_Drone/Run/BugDrone_018.png" id="tex_58"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_5")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_25")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_30")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_37")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_39")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_42")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_46")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_48")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_49")
+}],
+"loop": 1,
+"name": &"overclock",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tex_50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_54")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tex_58")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]

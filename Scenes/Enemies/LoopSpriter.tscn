@@ -1,0 +1,31 @@
+﻿[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Resources/Animations/LoopSpriter_SpriteFrames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://Scripts/Enemies/LoopSpriterAI.gd" id="3_ai"]
+
+[node name="LoopSpriter" instance=ExtResource("1_base")]
+script = ExtResource("3_ai")
+max_health = 64
+detection_radius = 245.0
+aggro_drop_range = 370.0
+attack_damage = 16
+attack_range = 78.0
+attack_cooldown = 1.45
+attack_windup = 0.3
+attack_active_time = 0.12
+attack_knockback = 240.0
+attack_hitbox_size = Vector2(104, 52)
+attack_area_offset = 52.0
+gravity_enabled = false
+orbit_radius = Vector2(115, 62)
+orbit_speed = 82.0
+chase_speed = 105.0
+dash_speed = 250.0
+dash_interval = 2.4
+dash_duration = 0.28
+
+[node name="AnimatedSprite2D" parent="Visual" index="0"]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+playing = true

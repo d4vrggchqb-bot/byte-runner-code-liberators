@@ -1,0 +1,19 @@
+﻿[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/AnimationPreview.gd" id="1_script"]
+
+[node name="AnimationPreview" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 370)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="CanvasLayer"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 1260.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 20

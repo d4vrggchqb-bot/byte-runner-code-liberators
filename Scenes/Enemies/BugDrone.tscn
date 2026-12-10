@@ -1,0 +1,28 @@
+﻿[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Resources/Animations/BugDrone_SpriteFrames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BugDroneAI.gd" id="3_ai"]
+
+[node name="BugDrone" instance=ExtResource("1_base")]
+script = ExtResource("3_ai")
+max_health = 36
+detection_radius = 260.0
+aggro_drop_range = 390.0
+attack_damage = 12
+attack_range = 66.0
+attack_cooldown = 1.1
+attack_windup = 0.2
+attack_active_time = 0.14
+attack_knockback = 190.0
+attack_hitbox_size = Vector2(74, 46)
+attack_area_offset = 41.0
+gravity_enabled = true
+
+[node name="AnimatedSprite2D" parent="Visual" index="0"]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+playing = true
+
+[node name="Visual" parent="." index="0"]
+position = Vector2(0, -15)

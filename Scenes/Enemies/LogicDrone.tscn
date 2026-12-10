@@ -1,0 +1,29 @@
+﻿[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://Resources/Animations/LogicDrone_SpriteFrames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://Scripts/Enemies/LogicDroneAI.gd" id="3_ai"]
+
+[node name="LogicDrone" instance=ExtResource("1_base")]
+script = ExtResource("3_ai")
+max_health = 48
+detection_radius = 340.0
+aggro_drop_range = 480.0
+attack_damage = 9
+attack_range = 175.0
+attack_cooldown = 1.6
+attack_windup = 0.4
+attack_active_time = 0.12
+attack_knockback = 150.0
+attack_hitbox_size = Vector2(230, 56)
+attack_area_offset = 68.0
+gravity_enabled = false
+patrol_radius = Vector2(125, 40)
+patrol_speed = 70.0
+chase_speed = 88.0
+hover_frequency = 2.6
+
+[node name="AnimatedSprite2D" parent="Visual" index="0"]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+playing = true

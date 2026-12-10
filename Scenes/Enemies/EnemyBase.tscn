@@ -1,0 +1,43 @@
+﻿[gd_scene load_steps=5 format=3 uid="uid://d3oir0kms0pco"]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/EnemyBase.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n13bh"]
+size = Vector2(22, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3h6a4"]
+radius = 150.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(64, 42)
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=1619524492]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1513755728]
+scale = Vector2(0.5, 0.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=386391731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2141344460]
+shape = SubResource("RectangleShape2D_n13bh")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=721362553]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=195186204]
+shape = SubResource("CircleShape2D_3h6a4")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_attack")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=943888477]

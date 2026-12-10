@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://diocwobvcgpge"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Backgrounds/SectorBackground.tscn" id="1_background"]
+[ext_resource type="Texture2D" path="res://Assets/Backgrounds/Sector_1/bglevel2.jpg" id="2_background_texture"]
+
+[node name="Level1Sector1" type="Node2D" unique_id=247337003]
+
+[node name="SectorBackground" parent="." instance=ExtResource("1_background")]
+background_texture = ExtResource("2_background_texture")

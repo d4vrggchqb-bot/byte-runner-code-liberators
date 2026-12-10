@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Hazards/CrumblingPlatform.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Tilesets/Cyberpunk_Ground.png" id="2_ground"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(50, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cracked"]
+atlas = ExtResource("2_ground")
+region = Rect2(64, 112, 16, 16)
+
+[node name="CrumblingPlatform" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="TileLeft" type="Sprite2D" parent="Visuals"]
+position = Vector2(-16, 0)
+texture = SubResource("AtlasTexture_cracked")
+
+[node name="TileMiddle" type="Sprite2D" parent="Visuals"]
+texture = SubResource("AtlasTexture_cracked")
+
+[node name="TileRight" type="Sprite2D" parent="Visuals"]
+position = Vector2(16, 0)
+texture = SubResource("AtlasTexture_cracked")
+
+[node name="StandSensor" type="Area2D" parent="."]
+position = Vector2(0, -9)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StandSensor"]
+shape = SubResource("RectangleShape2D_sensor")
