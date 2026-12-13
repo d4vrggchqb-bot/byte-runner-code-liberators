@@ -21,6 +21,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_elapsed += delta
 	swing_arm.rotation = sin(_elapsed * swing_rate * TAU) * deg_to_rad(swing_degrees)
+	if fposmod(_elapsed, 0.9) < delta:
+		AudioManager.play_sfx("blade_move", self, 0.7)
 	queue_redraw()
 
 func _draw() -> void:
@@ -50,4 +52,4 @@ func _on_body_entered(body: Node2D) -> void:
 	if float(now - previous) < contact_cooldown * 1000.0:
 		return
 	_last_hit_msec[body.get_instance_id()] = now
-	body.call("take_damage", damage, global_position, 230.0)
+	body.call("take_damage", damage, global_position, 230.0, "blade_impact")

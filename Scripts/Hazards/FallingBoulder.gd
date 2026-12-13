@@ -69,6 +69,7 @@ func _impact_and_reset() -> void:
 	if _spent:
 		return
 	_spent = true
+	AudioManager.play_sfx("boulder_impact", self, 0.2)
 	_falling = false
 	_target_player = null
 	velocity = Vector2.ZERO

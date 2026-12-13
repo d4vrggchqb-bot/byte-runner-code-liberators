@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/BossHUD.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.025, 0.035, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.93, 0.16, 0.57, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BossHUD" type="CanvasLayer"]
+layer = 8
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.73, 1)
+theme_override_font_sizes/font_size = 18
+text = "ROOT VIRUS"
+horizontal_alignment = 1
+
+[node name="Phase" type="Label" parent="Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.92, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "PHASE 1 // BREACH"
+horizontal_alignment = 1
+
+[node name="Health" type="ProgressBar" parent="Panel/Content"]
+custom_minimum_size = Vector2(450, 20)
+layout_mode = 2
+show_percentage = false
+value = 100.0
+
+[node name="HealthText" type="Label" parent="Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.87, 0.94, 1)
+theme_override_font_sizes/font_size = 12
+text = "360 / 360"
+horizontal_alignment = 1
+
+[node name="Warning" type="Label" parent="Panel/Content"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="WarningTimer" type="Timer" parent="."]
+one_shot = true

@@ -37,6 +37,7 @@ func _warn_then_collapse() -> void:
 	if not is_inside_tree():
 		return
 	visuals.visible = false
+	AudioManager.play_sfx("crumble_collapse", self, reset_delay)
 	solid_shape.set_deferred("disabled", true)
 	collapsed.emit()
 	await get_tree().create_timer(reset_delay).timeout

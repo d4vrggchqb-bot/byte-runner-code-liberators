@@ -40,5 +40,5 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_spent = true
 	if body.is_in_group("player") and body.has_method("take_damage"):
-		body.call("take_damage", damage, global_position, 150.0)
+		body.call("take_damage", damage, global_position, 150.0, "dart_impact")
 	queue_free()

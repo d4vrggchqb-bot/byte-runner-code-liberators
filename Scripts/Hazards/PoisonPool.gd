@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	_tick_left = damage_interval
 	for body in _contacting_players.values():
 		if is_instance_valid(body) and body.has_method("take_damage"):
-			body.call("take_damage", damage, global_position, 0.0)
+			body.call("take_damage", damage, global_position, 0.0, "poison_damage")
 
 func _draw() -> void:
 	draw_rect(Rect2(-39, -4, 78, 12), Color("171529"))
@@ -44,7 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_contacting_players[body.get_instance_id()] = body
 	if body.has_method("take_damage"):
-		body.call("take_damage", damage, global_position, 0.0)
+		body.call("take_damage", damage, global_position, 0.0, "poison_damage")
 	_tick_left = damage_interval
 
 func _on_body_exited(body: Node2D) -> void:

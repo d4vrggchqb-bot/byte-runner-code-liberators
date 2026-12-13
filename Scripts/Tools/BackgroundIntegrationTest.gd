@@ -35,6 +35,7 @@ func _run() -> void:
 				_check(image.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s background does not intercept input" % entry[2])
 			if texture != null:
 				_check(texture.get_width() == 1920 and texture.get_height() == 1080, "%s source is the expected 16:9 image" % entry[2])
+				_check(texture.resource_path == entry[1], "%s has the distinct assigned artwork" % entry[2])
 
 		if entry[2] == "Sector 0":
 			var camera := level.get_node_or_null("Actors/Byte/Camera2D") as Camera2D
@@ -53,7 +54,10 @@ func _run() -> void:
 				var moved_rect := (background.get_node("BackgroundTexture") as TextureRect).get_global_rect()
 				_check(background_rect == moved_rect, "Sector 0 screen-space background stays gap-free as the camera moves")
 		else:
-			_check(level.get_child_count() == 1, "%s has no pre-existing gameplay nodes to alter" % entry[2])
+			_check(level.get_node_or_null("Actors/Byte") != null, "%s includes its playable Byte instance" % entry[2])
+			_check(level.get_node_or_null("Environment/Ground") is TileMapLayer, "%s creates its terrain from the existing ground tileset" % entry[2])
+			var buildings := level.get_node_or_null("Environment/Buildings") as TileMapLayer
+			_check(buildings != null and not buildings.collision_enabled, "%s Buildings remain decorative and non-collidable" % entry[2])
 
 		level.queue_free()
 		await get_tree().process_frame
@@ -61,7 +65,7 @@ func _run() -> void:
 	print("BACKGROUND_INTEGRATION_TEST: %d checks, %d failures" % [checks, failures.size()])
 	for failure in failures:
 		push_error("BACKGROUND_TEST_FAIL: " + failure)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 func _check(condition: bool, label: String) -> void:

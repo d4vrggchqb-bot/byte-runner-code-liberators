@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Objects/DataCoin.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
+radius = 12.0
+
+[node name="DataCoin" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Coin" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.73, 0.12, 1)
+polygon = PackedVector2Array(-3, -12, 3, -12, 8, -8, 12, -3, 12, 3, 8, 8, 3, 12, -3, 12, -8, 8, -12, 3, -12, -3, -8, -8)
+
+[node name="Shine" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.95, 0.56, 1)
+polygon = PackedVector2Array(-2, -8, 2, -8, 2, -2, 5, -2, 5, 2, 2, 2, 2, 6, -2, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_coin")

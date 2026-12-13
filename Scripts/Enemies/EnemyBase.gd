@@ -126,6 +126,9 @@ func request_attack(victim: Node2D) -> void:
 		return
 	_attack_running = true
 	_attack_cooldown_left = attack_cooldown
+	var script_path: String = get_script().resource_path if get_script() != null else ""
+	var attack_sound := "bug_attack" if script_path.contains("BugDroneAI") else ("logic_attack" if script_path.contains("LogicDroneAI") else "loop_attack")
+	AudioManager.play_sfx(attack_sound, self, attack_cooldown * 0.8)
 	set_facing(victim.global_position.x - global_position.x)
 	call_deferred("_run_attack", victim)
 
@@ -171,6 +174,7 @@ func take_damage(amount: int, source_position: Vector2 = Vector2.ZERO, knockback
 	if is_dead or amount <= 0 or _hurt_lock_left > 0.0:
 		return
 	current_health = maxi(0, current_health - amount)
+	AudioManager.play_sfx("enemy_hit", self, 0.08)
 	enemy_damaged.emit(self, amount, current_health)
 	if current_health <= 0:
 		_die()
@@ -194,6 +198,7 @@ func _die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	AudioManager.play_sfx("enemy_death")
 	_attack_running = false
 	_attack_hit_active = false
 	velocity = Vector2.ZERO

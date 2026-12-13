@@ -3,6 +3,8 @@
 signal health_changed(current_health: int, maximum_health: int)
 signal player_damaged(amount: int, health_remaining: int)
 signal player_died
+signal data_coins_changed(total: int)
+signal powerup_changed(name: String, remaining_seconds: float)
 
 @export_group("Movement")
 @export var move_speed: float = 220.0
@@ -18,6 +20,12 @@ signal player_died
 @export var hurt_lock_duration: float = 0.28
 @export var invulnerability_duration: float = 0.9
 @export var damage_knockback: float = 250.0
+@export var overclock_duration: float = 12.0
+@export var shield_duration: float = 10.0
+@export var health_recovery_amount: int = 30
+@export var weapon_upgrade_amount: int = 8
+@export var overclock_speed_multiplier: float = 1.35
+@export var overclock_cooldown_multiplier: float = 0.7
 
 @onready var visual: Node2D = $Visual
 @onready var animated_sprite: AnimatedSprite2D = $Visual/AnimatedSprite2D
@@ -26,6 +34,12 @@ signal player_died
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 
 var current_health: int
+var data_coins: int = 0
+var active_powerup_name: String = ""
+var powerup_time_remaining: float = 0.0
+var weapon_upgrade_count: int = 0
+var _base_move_speed: float
+var _base_attack_cooldown: float
 var facing_direction: float = 1.0
 var is_dead: bool = false
 var is_attacking: bool = false
@@ -35,11 +49,17 @@ var _hurt_lock_left: float = 0.0
 var _invulnerability_left: float = 0.0
 var _knockback_left: float = 0.0
 var _hit_targets: Dictionary = {}
+var _was_on_floor := false
 
 
 func _ready() -> void:
 	add_to_group("player")
 	current_health = max_health
+	data_coins = RunProgress.data_coins
+	weapon_upgrade_count = RunProgress.weapon_upgrade_count
+	attack_damage += weapon_upgrade_count * weapon_upgrade_amount
+	_base_move_speed = move_speed
+	_base_attack_cooldown = attack_cooldown
 	collision_layer = 1
 	collision_mask = 3
 	attack_area.collision_layer = 0
@@ -49,14 +69,21 @@ func _ready() -> void:
 	attack_area.body_entered.connect(_on_attack_area_body_entered)
 	animated_sprite.play("idle")
 	health_changed.emit(current_health, max_health)
+	data_coins_changed.emit(data_coins)
+	powerup_changed.emit("", 0.0)
 
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	_was_on_floor = is_on_floor()
 	_attack_cooldown_left = maxf(0.0, _attack_cooldown_left - delta)
 	_hurt_lock_left = maxf(0.0, _hurt_lock_left - delta)
 	_invulnerability_left = maxf(0.0, _invulnerability_left - delta)
+	if powerup_time_remaining > 0.0:
+		powerup_time_remaining = maxf(0.0, powerup_time_remaining - delta)
+		if powerup_time_remaining <= 0.0:
+			_clear_timed_powerup()
 	_knockback_left = maxf(0.0, _knockback_left - delta)
 	visual.modulate.a = 0.45 if _invulnerability_left > 0.0 and int(float(Time.get_ticks_msec()) / 70.0) % 2 == 0 else 1.0
 
@@ -72,21 +99,25 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * move_speed
 	if Input.is_action_just_pressed("jump") and is_on_floor() and _hurt_lock_left <= 0.0:
 		velocity.y = jump_velocity
+		AudioManager.play_sfx("player_jump", self, 0.12)
 	if Input.is_action_just_pressed("attack"):
 		_start_attack()
 
 	move_and_slide()
+	if not _was_on_floor and is_on_floor():
+		AudioManager.play_sfx("player_land", self, 0.12)
 	if not is_zero_approx(direction) and _knockback_left <= 0.0:
 		_set_facing(direction)
 	_update_animation()
 
 
-func take_damage(amount: int, source_position: Vector2 = Vector2.ZERO, knockback_strength: float = -1.0) -> void:
-	if is_dead or amount <= 0 or _invulnerability_left > 0.0:
+func take_damage(amount: int, source_position: Vector2 = Vector2.ZERO, knockback_strength: float = -1.0, sound_key: String = "player_damage") -> void:
+	if is_dead or amount <= 0 or active_powerup_name == "Plasma Shield" or _invulnerability_left > 0.0:
 		return
 	current_health = maxi(0, current_health - amount)
 	health_changed.emit(current_health, max_health)
 	player_damaged.emit(amount, current_health)
+	AudioManager.play_sfx(sound_key, self, 0.12)
 	if current_health <= 0:
 		_die()
 		return
@@ -116,6 +147,7 @@ func _start_attack() -> void:
 	if not animated_sprite.sprite_frames.has_animation("attack"):
 		return
 	is_attacking = true
+	AudioManager.play_sfx("player_attack", self, attack_cooldown * 0.85)
 	_attack_cooldown_left = attack_cooldown
 	_hit_targets.clear()
 	animated_sprite.play("attack")
@@ -186,6 +218,7 @@ func _die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	_clear_timed_powerup()
 	is_attacking = false
 	_attack_active = false
 	remove_from_group("player")
@@ -196,7 +229,61 @@ func _die() -> void:
 	attack_shape.set_deferred("disabled", true)
 	body_shape.set_deferred("disabled", true)
 	player_died.emit()
+	AudioManager.play_sfx("player_death")
 	if animated_sprite.sprite_frames.has_animation("death"):
 		animated_sprite.play("death")
+
+
+func collect_data_coin(amount: int = 1) -> void:
+	if is_dead or amount <= 0:
+		return
+	data_coins = RunProgress.add_data_coins(amount)
+	data_coins_changed.emit(data_coins)
+	AudioManager.play_sfx("coin_collect")
+
+
+func apply_powerup(powerup_type: String, play_audio: bool = true) -> void:
+	if is_dead:
+		return
+	match powerup_type:
+		"Health Recovery":
+			var previous_health := current_health
+			current_health = mini(max_health, current_health + health_recovery_amount)
+			if current_health != previous_health:
+				health_changed.emit(current_health, max_health)
+				if play_audio:
+					AudioManager.play_sfx("power_health")
+			return
+		"Weapon Upgrade":
+			weapon_upgrade_count = RunProgress.add_weapon_upgrade()
+			attack_damage += weapon_upgrade_amount
+			if play_audio:
+				AudioManager.play_sfx("power_weapon")
+			powerup_changed.emit("Weapon Upgrade · Permanent", 0.0)
+			return
+		"Code Overclock", "Plasma Shield":
+			_clear_timed_powerup()
+			active_powerup_name = powerup_type
+			powerup_time_remaining = overclock_duration if powerup_type == "Code Overclock" else shield_duration
+			if powerup_type == "Code Overclock":
+				move_speed = _base_move_speed * overclock_speed_multiplier
+				attack_cooldown = _base_attack_cooldown * overclock_cooldown_multiplier
+			else:
+				visual.modulate = Color(0.65, 0.9, 1.0, 1.0)
+			if play_audio:
+				AudioManager.play_sfx("overclock_activate" if powerup_type == "Code Overclock" else "shield_activate")
+			powerup_changed.emit(active_powerup_name, powerup_time_remaining)
+
+
+func _clear_timed_powerup() -> void:
+	if active_powerup_name == "Code Overclock":
+		move_speed = _base_move_speed
+		attack_cooldown = _base_attack_cooldown
+	elif active_powerup_name == "Plasma Shield":
+		visual.modulate = Color.WHITE
+	active_powerup_name = ""
+	powerup_time_remaining = 0.0
+	if is_inside_tree():
+		powerup_changed.emit("Weapon Upgrade · Permanent" if weapon_upgrade_count > 0 else "", 0.0)
 
 

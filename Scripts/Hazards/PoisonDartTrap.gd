@@ -64,6 +64,7 @@ func _fire_at_target() -> void:
 	if not is_instance_valid(_target) or _target.is_queued_for_deletion():
 		_target = null
 		return
+	AudioManager.play_sfx("dart_fire", self, shot_cooldown * 0.8)
 	var direction := (_target.global_position - global_position).normalized()
 	if direction.is_zero_approx():
 		direction = muzzle_direction.normalized()
