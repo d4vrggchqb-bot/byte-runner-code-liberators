@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://c1cqvu0xrm7k4" path="res://Assets/Backgrounds/Sector_0/bglevel1.jpg" id="14_background_texture"]
 [ext_resource type="Script" uid="uid://dissppoek0lcf" path="res://Scripts/Objects/PickupPlacement.gd" id="15_pickup_placement"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameUI.tscn" id="16_game_ui"]
-[ext_resource type="Script" path="res://Scripts/Levels/LevelExit.gd" id="17_level_exit"]
+[ext_resource type="Script" uid="uid://8ipj8pco732h" path="res://Scripts/Levels/LevelExit.gd" id="17_level_exit"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2y04q"]
 texture = ExtResource("1_4a2h0")
@@ -133,11 +133,11 @@ texture = ExtResource("1_4a2h0")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_2y04q")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_kill"]
-size = Vector2(2700, 40)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_level_exit"]
 size = Vector2(40, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_kill"]
+size = Vector2(2611, 40)
 
 [node name="Level1Sector0" type="Node2D" unique_id=1667324206]
 
@@ -175,6 +175,17 @@ position = Vector2(2070, 190)
 [node name="PoisonDartTrap" parent="Environment" unique_id=1638369113 instance=ExtResource("12_dart_trap")]
 position = Vector2(2500, 280)
 
+[node name="LevelExit" type="Area2D" parent="Environment" unique_id=1206955269]
+position = Vector2(2559, 276)
+collision_layer = 0
+script = ExtResource("17_level_exit")
+level_title = "SECTOR 0 COMPLETE"
+next_scene_path = "res://Scenes/Levels/Sector_1/Level1_Sector_1.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/LevelExit" unique_id=154484039]
+position = Vector2(5, -7)
+shape = SubResource("RectangleShape2D_level_exit")
+
 [node name="BottomKillZone" type="Area2D" parent="." unique_id=997170944]
 position = Vector2(1344, 400)
 collision_layer = 0
@@ -182,6 +193,7 @@ collision_mask = 3
 script = ExtResource("6_kill_zone")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomKillZone" unique_id=1787370904]
+position = Vector2(-44.5, 0)
 shape = SubResource("RectangleShape2D_bottom_kill")
 
 [node name="Actors" type="Node2D" parent="." unique_id=1700581008]
@@ -221,14 +233,3 @@ position = Vector2(2361, 238)
 script = ExtResource("15_pickup_placement")
 
 [node name="GameUI" parent="." unique_id=322793938 instance=ExtResource("16_game_ui")]
-
-[node name="LevelExit" type="Area2D" parent="Environment"]
-position = Vector2(2650, 400)
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("17_level_exit")
-level_title = "SECTOR 0 COMPLETE"
-next_scene_path = "res://Scenes/Levels/Sector_1/Level1_Sector_1.tscn"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/LevelExit"]
-shape = SubResource("RectangleShape2D_level_exit")
